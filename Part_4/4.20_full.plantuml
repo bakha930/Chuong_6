@@ -1,0 +1,77 @@
+@startchen
+left to right direction
+entity ART_OBJECT {
+  Id_no <<key>>
+  Year
+  Title
+  Description
+  Origin
+  Epoch
+}
+entity PAINTING {
+  Paint_type
+  Drawn_on
+  Style
+}
+entity SCULPTURE {
+  Material
+  Height
+  Weight
+  Style
+}
+entity STATUE {
+  Material
+  Height
+  Weight
+  Style
+}
+entity OTHER {
+  Type
+  Style
+}
+entity PERMANENT_COLLECTION {
+  Date_acquired
+  Status
+  Cost
+}
+entity BORROWED {
+  Date_borrowed
+  Date_returned
+}
+entity ARTIST {
+  Name <<key>>
+  DateBorn
+  Date_died
+  Country_of_origin
+  "Epoch" as A_Epoch
+  Main_style
+  "Description" as A_Desc
+}
+entity EXHIBITION {
+  "Name" as E_Name <<key>>
+  Start_date
+  End_date
+}
+entity COLLECTION {
+  "Name" as C_Name <<key>>
+  "Type" as C_Type
+  "Description" as C_Desc
+  Address
+  Phone
+  Contact_person
+}
+ART_OBJECT =>= d {PAINTING, SCULPTURE, STATUE, OTHER}
+ART_OBJECT =>= d {PERMANENT_COLLECTION, BORROWED}
+relationship CREATED_BY {
+}
+relationship SHOWN_IN {
+}
+relationship LENT_BY {
+}
+ARTIST -1- CREATED_BY
+CREATED_BY -N- ART_OBJECT
+ART_OBJECT -M- SHOWN_IN
+SHOWN_IN -N- EXHIBITION
+COLLECTION -1- LENT_BY
+LENT_BY =N= BORROWED
+@endchen

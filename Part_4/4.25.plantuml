@@ -1,0 +1,51 @@
+@startchen
+left to right direction
+entity PLAYER {
+  Player_id <<key>>
+  Name
+}
+entity GAME {
+  Game_id <<key>>
+  Played_on
+  Result
+}
+entity MOVE <<weak>> {
+  Move_no <<key>>
+  From_square
+  To_square
+  Promotion
+}
+entity PIECE <<weak>> {
+  Piece_no <<key>>
+  Color
+  Initial_square
+}
+entity PIECE_TYPE {
+  Type_name <<key>>
+}
+relationship PLAYS {
+  Color
+}
+relationship HAS_MOVE <<identifying>> {
+}
+relationship HAS_PIECE <<identifying>> {
+}
+relationship OF_TYPE {
+}
+relationship MOVES {
+}
+relationship CAPTURES {
+}
+PLAYER -M- PLAYS
+PLAYS =(2,2)= GAME
+GAME -1- HAS_MOVE
+HAS_MOVE =N= MOVE
+GAME -1- HAS_PIECE
+HAS_PIECE =N= PIECE
+PIECE_TYPE -1- OF_TYPE
+OF_TYPE =N= PIECE
+PIECE -1- MOVES
+MOVES =N= MOVE
+PIECE -1- CAPTURES
+CAPTURES -1- MOVE
+@endchen

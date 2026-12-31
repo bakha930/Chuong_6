@@ -1,0 +1,54 @@
+@startuml
+skinparam classAttributeIconSize 0
+class PLANE_TYPE {
+  Model
+  Capacity
+  Weight
+}
+class AIRPLANE {
+  RegNo
+}
+class HANGAR {
+  Number
+  Capacity
+  Location
+}
+class SERVICE {
+  Date
+  Workcode
+  Hours
+}
+class PERSON {
+  Ssn
+  Name
+  Address
+  Phone
+}
+class PILOT {
+  Lic_num
+  Restr
+}
+class EMPLOYEE {
+  Salary
+  Shift
+}
+class CORPORATION {
+  Name
+  Address
+  Phone
+}
+class OWNS {
+  Pdate
+}
+class OWNER <<category>>
+PERSON <|-- PILOT
+PERSON <|-- EMPLOYEE
+PLANE_TYPE "1" -- "0..*" AIRPLANE : OF_TYPE
+HANGAR "1" -- "0..*" AIRPLANE : STORED_IN
+AIRPLANE "1" *-- "0..*" SERVICE : PLANE_SERVICE
+EMPLOYEE "0..*" -- "0..*" SERVICE : MAINTAIN
+PILOT "0..*" -- "0..*" PLANE_TYPE : FLIES
+EMPLOYEE "0..*" -- "0..*" PLANE_TYPE : WORKS_ON
+AIRPLANE "0..*" -- "0..*" OWNER : OWNS
+(AIRPLANE, OWNER) .. OWNS
+@enduml
