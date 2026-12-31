@@ -4,7 +4,7 @@ SELECT Name FROM STUDENT WHERE Class = 4 AND Major = 'CS';
 //b
 SELECT DISTINCT C.Course_name
 FROM   COURSE C JOIN SECTION S ON C.Course_number = S.Course_number
-WHERE  S.Instructor = 'King' AND S.Year IN (
+WHERE  S.Instructor = 'King' AND S.Year IN ('07', '08');
 
 //c
 SELECT S.Course_number, S.Semester, S.Year, COUNT(G.Student_number) AS No_of_students
