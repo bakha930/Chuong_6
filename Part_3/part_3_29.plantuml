@@ -1,0 +1,33 @@
+@startuml
+left to right direction
+object "a1 : Cillian Murphy" as a1
+object "a2 : Emily Blunt" as a2
+object "a3 : Margot Robbie" as a3
+object "a4 : Ryan Gosling" as a4
+object "a5 : Timothée Chalamet" as a5
+object "a6 : Zendaya" as a6
+object "m1 : Oppenheimer (2023)" as m1
+object "m2 : Barbie (2023)" as m2
+object "m3 : Dune: Part Two (2024)" as m3
+object "d1 : Christopher Nolan" as d1
+object "d2 : Greta Gerwig" as d2
+object "d3 : Denis Villeneuve" as d3
+object "p1 : Emma Thomas" as p1
+object "p2 : David Heyman" as p2
+object "p3 : Margot Robbie" as p3
+object "p4 : Mary Parent" as p4
+a1 -- m1 : PERFORMS_IN, LEAD_ROLE
+a2 -- m1 : PERFORMS_IN
+a3 -- m2 : PERFORMS_IN, LEAD_ROLE
+a4 -- m2 : PERFORMS_IN, LEAD_ROLE
+a5 -- m3 : PERFORMS_IN, LEAD_ROLE
+a6 -- m3 : PERFORMS_IN, LEAD_ROLE
+m1 -- d1 : DIRECTS
+m2 -- d2 : DIRECTS
+m3 -- d3 : DIRECTS
+m1 -- p1 : PRODUCES
+m2 -- p2 : PRODUCES
+m2 -- p3 : PRODUCES
+m3 -- p4 : PRODUCES
+a3 .. p3 : ACTOR_PRODUCER
+@enduml

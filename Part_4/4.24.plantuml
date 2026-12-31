@@ -1,0 +1,65 @@
+@startuml
+skinparam classAttributeIconSize 0
+class Player {
+  playerId
+  name
+}
+class Game {
+  gameId
+  playedOn
+  result
+  --
+  start()
+  recordMove(m)
+}
+class Participation {
+  color : {white, black}
+}
+class Board {
+  --
+  pieceAt(square)
+  setup()
+}
+class Square {
+  file : a..h
+  rank : 1..8
+}
+abstract class Piece {
+  color
+  initialSquare
+  captured : boolean
+  --
+  {abstract} legalMoves(board)
+  moveTo(square)
+}
+class King
+class Queen
+class Rook
+class Bishop
+class Knight
+class Pawn {
+  promoteTo(type)
+}
+class Move {
+  moveNo
+  notation
+  promotion [0..1]
+}
+Player "2" -- "0..*" Game
+(Player, Game) .. Participation
+Game "1" *-- "1" Board
+Board "1" *-- "64" Square
+Square "0..1" -- "0..1" Piece : occupies
+Board "1" *-- "32" Piece
+Piece <|-- King
+Piece <|-- Queen
+Piece <|-- Rook
+Piece <|-- Bishop
+Piece <|-- Knight
+Piece <|-- Pawn
+Game "1" *-- "0..*" Move
+Move "0..*" --> "1" Piece : moves
+Move "0..*" --> "1" Square : from
+Move "0..*" --> "1" Square : to
+Move "0..1" --> "0..1" Piece : captures
+@enduml

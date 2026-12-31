@@ -1,0 +1,78 @@
+@startuml
+skinparam classAttributeIconSize 0
+class PERSON {
+  Ssn
+  Name
+  Bdate
+  Sex
+  Address
+}
+class FACULTY {
+  Rank
+  Foffice
+  Fphone
+  Salary
+}
+class STUDENT {
+  Class
+}
+class GRAD_STUDENT {
+  Degrees [*]
+}
+class DEPARTMENT {
+  Dname
+  Dphone
+  Office
+}
+class COLLEGE {
+  Cname
+  Coffice
+  Dean
+}
+class COURSE {
+  CNo
+  Cname
+  Cdesc
+}
+class SECTION {
+  SecNo
+  Year
+  Qtr
+}
+class CURRENT_SECTION
+class GRANT {
+  No
+  Title
+  Agency
+  St_date
+}
+class SUPPORT {
+  Start
+  Time
+  End
+}
+class TRANSCRIPT {
+  Grade
+}
+PERSON <|-- FACULTY : {disjoint}
+PERSON <|-- STUDENT
+STUDENT <|-- GRAD_STUDENT
+SECTION <|-- CURRENT_SECTION
+FACULTY "1" -- "0..*" GRAD_STUDENT : ADVISOR
+FACULTY "0..*" -- "0..*" GRAD_STUDENT : COMMITTEE
+FACULTY "1" -- "0..*" GRANT : PI
+GRANT "0..*" -- "0..*" STUDENT : SUPPORT
+(GRANT, STUDENT) .. SUPPORT
+FACULTY "0..*" -- "0..*" DEPARTMENT : BELONGS
+FACULTY "1" -- "0..1" DEPARTMENT : CHAIRS
+DEPARTMENT "1" -- "0..*" STUDENT : MAJOR
+DEPARTMENT "1" -- "0..*" STUDENT : MINOR
+STUDENT "0..*" -- "0..*" CURRENT_SECTION : REGISTERED
+STUDENT "0..*" -- "0..*" SECTION : TRANSCRIPT
+(STUDENT, SECTION) .. TRANSCRIPT
+FACULTY "0..1" -- "0..*" SECTION : TEACH {xor}
+GRAD_STUDENT "0..1" -- "0..*" SECTION : TEACH {xor}
+COLLEGE "1" -- "0..*" DEPARTMENT : CD
+DEPARTMENT "1" -- "0..*" COURSE : DC
+COURSE "1" -- "0..*" SECTION : CS
+@enduml

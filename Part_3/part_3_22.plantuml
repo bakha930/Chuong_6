@@ -1,0 +1,33 @@
+@startchen
+entity TEAM {
+  Team_name <<key>>
+  City
+}
+entity PLAYER {
+  Player_id <<key>>
+  Name
+}
+entity GAME {
+  Game_id <<key>>
+  Game_date
+  Home_score
+  Away_score
+}
+relationship BELONGS_TO {
+}
+relationship HOME_TEAM {
+}
+relationship AWAY_TEAM {
+}
+relationship PLAYS_IN {
+  Position
+}
+TEAM -1- BELONGS_TO
+BELONGS_TO =N= PLAYER
+TEAM -1- HOME_TEAM
+HOME_TEAM =N= GAME
+TEAM -1- AWAY_TEAM
+AWAY_TEAM =N= GAME
+PLAYER -M- PLAYS_IN
+PLAYS_IN -N- GAME
+@endchen
