@@ -1,4 +1,5 @@
 @startchen
+left to right direction
 entity SECTION {
   "Key1" as K1 <<key>> {
     "Course_number" as c1
