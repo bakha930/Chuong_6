@@ -1,0 +1,30 @@
+@startchen
+entity STATE {
+  Name <<key>>
+  Region
+}
+entity CONGRESS_PERSON {
+  Name <<key>>
+  District
+  Start_date
+  Party
+}
+entity BILL {
+  Bill_name <<key>>
+  Date_of_vote
+  Passed_or_failed
+}
+relationship REPRESENTS {
+}
+relationship SPONSORS {
+}
+relationship VOTES {
+  Vote
+}
+STATE -1- REPRESENTS
+REPRESENTS =N= CONGRESS_PERSON
+CONGRESS_PERSON -M- SPONSORS
+SPONSORS =N= BILL
+CONGRESS_PERSON -M- VOTES
+VOTES -N- BILL
+@endchen

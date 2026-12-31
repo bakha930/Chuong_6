@@ -1,0 +1,72 @@
+@startuml
+skinparam classAttributeIconSize 0
+class COLLEGE {
+  CName
+  COffice
+  CPhone
+}
+class DEPT {
+  DName
+  DCode
+  DOffice
+  DPhone
+  --
+  addCourse(c)
+  removeCourse(c)
+  hireInstructor(i)
+  terminateInstructor(i)
+}
+class INSTRUCTOR {
+  Id
+  IName
+  Rank
+  IOffice
+  IPhone
+  --
+  assignGrade(s, sec, grade)
+  changeGrade(s, sec, grade)
+}
+class STUDENT {
+  SId
+  SName : Name
+  DOB
+  Addr
+  Phone
+  Major
+  --
+  computeGPA() : real
+  addMajor(d)
+  dropMajor(d)
+  addMinor(d)
+  dropMinor(d)
+}
+class COURSE {
+  CCode
+  CoName
+  Credits
+  Level
+  CDesc
+}
+class SECTION {
+  SecId
+  SecNo
+  Sem
+  Year
+  DaysTime
+  CRoom
+}
+class Enrollment {
+  Grade
+}
+COLLEGE "1" -- "0..*" DEPT : ADMINS
+COLLEGE "0..1" -- "1" INSTRUCTOR : DEAN
+DEPT "0..1" -- "1" INSTRUCTOR : CHAIR
+DEPT "1" -- "0..*" INSTRUCTOR : EMPLOYS
+DEPT "0..1" -- "0..*" STUDENT : major
+DEPT "0..*" -- "0..*" STUDENT : minor
+DEPT "1" -- "0..*" COURSE : OFFERS
+COURSE "1" -- "0..*" SECTION : SECS
+INSTRUCTOR "1" -- "0..*" SECTION : TEACHES
+STUDENT "5..*" -- "0..*" SECTION : TAKES
+(STUDENT, SECTION) .. Enrollment
+@enduml

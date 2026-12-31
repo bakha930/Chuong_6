@@ -1,0 +1,56 @@
+@startchen
+entity DBMS { 
+  Name <<key>>
+  Version
+}
+entity STORED_DATABASE {
+  DB_name <<key>>
+  Size
+}
+entity CATALOG {
+  Catalog_id <<key>>
+}
+entity SCHEMA_OBJECT {
+  Object_name <<key>>
+  Object_type
+}
+entity DBA {
+  Dba_id <<key>>
+  Name
+}
+entity DB_USER {
+  User_id <<key>>
+  Role
+}
+entity APPLICATION {
+  App_name <<key>>
+}
+relationship MANAGES {
+}
+relationship DESCRIBED_BY {
+}
+relationship CONTAINS {
+}
+relationship ADMINISTERS {
+}
+relationship AUTHORIZES {
+}
+relationship USES {
+}
+relationship ACCESSES {
+}
+DBMS -1- MANAGES
+MANAGES =N= STORED_DATABASE
+STORED_DATABASE =1= DESCRIBED_BY
+DESCRIBED_BY =1= CATALOG
+CATALOG -1- CONTAINS
+CONTAINS =N= SCHEMA_OBJECT
+DBA -M- ADMINISTERS
+ADMINISTERS =N= STORED_DATABASE
+DBA -1- AUTHORIZES
+AUTHORIZES =N= DB_USER
+DB_USER -M- USES
+USES -N- APPLICATION
+APPLICATION =M= ACCESSES
+ACCESSES -N- STORED_DATABASE
+@endchen

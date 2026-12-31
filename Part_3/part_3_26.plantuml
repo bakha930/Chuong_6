@@ -1,0 +1,25 @@
+@startchen
+entity SECTION {
+  "Key1" as K1 <<key>> {
+    "Course_number" as c1
+    "Semester" as s1
+    "Year" as y1
+    "Section_number" as n1
+  }
+  "Key2" as K2 <<key>> {
+    "Semester" as s2
+    "Year" as y2
+    "Weekdays" as w2
+    "Hours" as h2
+    "Building" as b2
+    "Room_no" as r2
+  }
+  "Key3" as K3 <<key>> {
+    "Semester" as s3
+    "Year" as y3
+    "Weekdays" as w3
+    "Hours" as h3
+    "Instructor" as i3
+  }
+}
+@endchen
